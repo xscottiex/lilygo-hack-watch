@@ -22,7 +22,7 @@ Install the Espressif SDK:
 Clone the hackwatch project from github:
 
     cd ~/esp/    
-    git clone --recurse-submodules https://github.com/virtualabs/hackwatch
+    git clone --recurse-submodules https://github.com/xscottiex/lilygo-hack-watch
     cd hackwatch
 
 Customize feature and select T-Watch 2020 version:
