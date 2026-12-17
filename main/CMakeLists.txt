@@ -3,7 +3,7 @@ set(COMPONENT_REQUIRES twatch-lib)
 set(COMPONENT_PRIV_REQUIRES nvs_flash bt)
 
 set(
- COMPONENT_SRCS 
+ COMPONENT_SRCS
  "main.c"
  "menu.c"
  "img/digits_8bpp.c"
@@ -11,9 +11,11 @@ set(
  "img/ticks_8bpp.c"
  "ui/tile-clock.c"
  "ui/tile-settings.c"
+ "ui/tile-report.c"
  "ui/timeset.c"
  "ui/dateset.c"
  "ui/battery.c"
+ "report/report.c"
 )
 
 if (CONFIG_INCLUDE_IR)
@@ -59,6 +61,11 @@ if (CONFIG_INCLUDE_WIFI)
   if (CONFIG_WIFI_DEAUTH)
     list( APPEND COMPONENT_SRCS "ui/tile-deauth.c")
   endif()
+
+  if (CONFIG_WIFI_DEAUTH AND CONFIG_WIFI_SCANNER)
+    list( APPEND COMPONENT_SRCS "ui/tile-capture.c")
+  endif()
+
 endif()
 
 

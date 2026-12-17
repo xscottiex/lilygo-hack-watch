@@ -6,6 +6,45 @@ walk into a room/building/premise/whatever and use your watch to scan/detect nea
 BLE devices, and get information about them. Maybe you would also be able to try one or two
 attacks that may be implemented into this firmware :).
 
+This repository is a fork of [virtualabs/hackwatch](https://github.com/virtualabs/hackwatch) with a
+few extra tools added on top. The original project and its MIT licence are kept intact.
+
+What was added in this fork
+---------------------------
+
+ * **EAPOL Capture tile** (WiFi menu, after Deauth). It puts the radio in monitor mode, sends a
+   short deauth burst to the target AP, and records the 4-way EAPOL handshake frames that arrive
+   when a client reconnects. The screen shows a live `n / 4` counter. `Save` dumps the captured
+   frames as hex on the serial console under `[HCAP]` tags.
+ * **Report tile** (linked under Settings). `Hex` prints a compact report, `PCAP` prints a
+   base64-encoded pcap of the captured handshake that is ready to save and crack on a computer.
+
+Both tiles only use the standard HackWatch WiFi stack: no extra components, no extra flash
+partitions, and the existing tools continue to work as before.
+
+### Getting the capture out
+
+After capturing a handshake, plug the watch into a computer and open a serial terminal at
+115200 baud. Tap `Report` then `PCAP`. The output is wrapped in `--- BEGIN PCAP ---` /
+`--- END PCAP ---` markers and wrapped at 76 columns so it survives copy and paste.
+
+On the computer:
+
+```
+base64 -d < capture.b64 > capture.pcap
+hcxpcapngtool -o cap.hc22000 capture.pcap
+hashcat -m 22000 cap.hc22000 wordlist.txt
+```
+
+`hcxpcapngtool` is part of hcxtools, and `hashcat` with `-m 22000` works on the WPA2 handshake
+format. Any tool that reads a standard 802.11 pcap (for example aircrack-ng) also works.
+
+### Legal note
+
+Deauth and rogue AP tools are disruptive. Use them only on networks and devices you own or have
+explicit written permission to test. Sending deauth frames to a network you do not control is
+illegal in most countries. This firmware is provided for learning and for testing your own lab.
+
 What's this T-Watch 2020 ?
 --------------------------
 

@@ -99,6 +99,9 @@ typedef struct tWifiController {
 
 } wifi_controller_t;
 
+/* Global WiFi controller state (defined in wifi.c). */
+extern wifi_controller_t g_wifi_ctrl;
+
 /* Initialization. */
 void wifi_ctrl_init(void);
 void wifi_set_mode(wifi_controller_mode_t mode);

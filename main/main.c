@@ -16,6 +16,8 @@
 #include "ui/tile-channels.h"
 #include "ui/tile-rogueap.h"
 #include "ui/tile-deauth.h"
+#include "ui/tile-capture.h"
+#include "ui/tile-report.h"
 #include "ui/tile-tvbgone.h"
 
 /* Include WiFi icon if needed. */
@@ -127,6 +129,11 @@ void main_ui(void *parameter)
   widget_label_init(&settings_lbl, &settings_tile, 70, 150, 120, 50, "Settings");
   p_tile_current = menu_add_menu(p_tile_current, &settings_tile);
 
+  /* Add Report menu - linked off the Settings tile (no top-level icon
+     to keep the menu tidy). The Report tile exposes the captured
+     handshake buffer as either compact hex or base64-encoded pcap. */
+  tile_link_bottom(&settings_tile, tile_report_init());
+
   /* Loop on first tile. */
   tile_link_right(p_tile_current, p_tile_first);
 
@@ -178,6 +185,10 @@ void main_ui(void *parameter)
       p_sub_current = menu_add_tile(&wifi_tile, p_sub_current, tile_deauth_init);
       if (p_sub_first == NULL)
         p_sub_first = p_sub_current;
+    #endif
+
+    #if defined(CONFIG_WIFI_DEAUTH) && defined(CONFIG_WIFI_SCANNER)
+      p_sub_current = menu_add_tile(&wifi_tile, p_sub_current, tile_capture_init);
     #endif
 
     if (p_sub_current != p_sub_first)
